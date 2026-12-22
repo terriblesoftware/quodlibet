@@ -73,8 +73,6 @@ export type EditorHandle = {
   isBusy: () => boolean;
   /** Captures files at the cursor (in normal mode: after the block holding it). */
   insertFiles: (files: readonly File[]) => void;
-  /** Records audio, to insert at the cursor. */
-  record: () => void;
 };
 
 export function Editor(props: {
@@ -374,7 +372,6 @@ export function Editor(props: {
       isEmpty: () => (view ? isEmptyDoc(view.state.doc) : true),
       isBusy: () => recording() || (view ? pendingKeys(view.state.doc).size > 0 : false),
       insertFiles: (files) => insertFiles(files),
-      record: () => setRecording(true),
     });
   });
 
@@ -420,7 +417,7 @@ export function Editor(props: {
         type="button"
         class="clip microphone"
         style={{ top: `${clipTop()}px` }}
-        title="Record audio here (Space r)"
+        title="Record audio here"
         aria-label="Record audio at the cursor"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => setRecording(true)}

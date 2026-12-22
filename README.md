@@ -9,7 +9,7 @@ keys, and everything saves automatically.
 
 - **Media** can be trimmed, split, cropped, rotated and downscaled in the browser *before* it
   is inserted, so getting a voice memo or a phone video in takes seconds and no other software.
-- **Audio** can be recorded right here (`r` on the board, `Space r` in an idea).
+- **Audio** can be recorded right here: hover the paperclip and click the microphone below it.
 - **Other files** are kept as they are, with a download link. Text files show their first
   lines and open in a viewer (click, or `Enter`) to scroll, select and copy.
 - Pasting or dropping something on the board starts a new idea with it.
@@ -127,7 +127,7 @@ Nothing is cut off: the board is one big wall of complete ideas. `v` switches to
 | `gh` `gl` | leftmost / rightmost column | `C-d` `C-u` | half a page down / up |
 | `Enter` `o` | open | `Enter` `l` | open |
 | `f` | filter | `f` | filter |
-| `n` `r` | new idea / record one | `n` `r` | new idea / record one |
+| `n` | new idea | `n` | new idea |
 | `dd` `u` | delete idea / undo | `dd` `u` | delete idea / undo |
 | `v` | list view | `v` | board view |
 
@@ -148,7 +148,6 @@ you move through them like text. New ideas start in insert mode.
 | `v` | select mode (motions extend) | `u` `U` | undo / redo |
 | `;` | collapse the selection | `Enter` | play / pause media, open a text file, download any other |
 | `Space t` | edit tags | `Space D` | delete the idea |
-| `Space r` | record audio | | |
 | `q` | back to the list | `Esc` | one level out: insert or select → normal, normal → the list |
 
 Counts work everywhere (`3w`, `5j`). Clicking puts the cursor where you click.

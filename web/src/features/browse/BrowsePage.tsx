@@ -4,7 +4,7 @@ import { useCreateIdea } from "../../api/queries";
 import type { BlockContent, ErrorBody } from "../../api/types";
 import type { Command } from "../../keymap/bindings";
 import { usePageFiles } from "../../ui/fileDrop";
-import { type Start, setStart } from "../idea/handoff";
+import { setStartFiles } from "../idea/handoff";
 import { BoardView } from "./BoardView";
 import { ListView } from "./ListView";
 import { TagQueryInput } from "./TagQueryInput";
@@ -25,13 +25,13 @@ export function BrowsePage() {
     saveViewMode(m);
   };
   /** Creates an idea and opens it, to write in or with something to put in it. */
-  const newIdea = (start: Start | null = null, blocks: BlockContent[] = []) => {
+  const newIdea = (files: readonly File[] = [], blocks: BlockContent[] = []) => {
     if (createIdea.isPending) return;
     createIdea.mutate(
       { blocks },
       {
         onSuccess: (idea) => {
-          setStart(start);
+          setStartFiles(files);
           // fromList: leaving the new idea goes back in history, to this filter and position.
           navigate(`/i/${idea.id}?new=1`, { state: { fromList: true } });
         },
@@ -39,8 +39,8 @@ export function BrowsePage() {
     );
   };
   usePageFiles({
-    onFiles: (files) => newIdea({ files }),
-    onText: (markdown) => newIdea(null, [{ kind: "text", markdown }]),
+    onFiles: (files) => newIdea(files),
+    onText: (markdown) => newIdea([], [{ kind: "text", markdown }]),
   });
 
   const onCommand = (command: Command) => {
@@ -50,9 +50,6 @@ export function BrowsePage() {
         return;
       case "idea.new":
         newIdea();
-        return;
-      case "record":
-        newIdea("recording");
         return;
       case "view.toggle":
         switchTo(mode() === "board" ? "list" : "board");

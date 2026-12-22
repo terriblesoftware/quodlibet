@@ -35,7 +35,7 @@ import { HelixLine, type HelixLineHandle, type LineMode } from "../../ui/helixLi
 import { toast } from "../../ui/toast";
 import { useTagCompletion } from "../tags";
 import { useUndoDelete } from "../trash/undo";
-import { setLastOpened, takeStart } from "./handoff";
+import { setLastOpened, takeStartFiles } from "./handoff";
 
 export function IdeaRoute() {
   const params = useParams<{ id: string }>();
@@ -436,9 +436,6 @@ function IdeaDocument(props: {
         sendPage({ type: "editTags" });
         tagsLine?.enterInsert();
         return;
-      case "record":
-        editor?.record();
-        return;
       case "idea.delete":
         sendPage({ type: "delete" });
         return;
@@ -595,9 +592,8 @@ function IdeaDocument(props: {
           editor = h;
           // The page may start in insert mode.
           if (page.matches("insert")) h.enterInsertAt(Number.MAX_SAFE_INTEGER);
-          const start = isNew ? takeStart() : null;
-          if (start === "recording") h.record();
-          else if (start) h.insertFiles(start.files);
+          const files = isNew ? takeStartFiles() : [];
+          if (files.length > 0) h.insertFiles(files);
         }}
       />
     </main>

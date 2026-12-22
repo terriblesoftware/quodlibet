@@ -124,10 +124,10 @@ cargo tests, biome, tsc, vitest, OpenAPI drift).
     hands the contents to the editor, which swaps the `pending` placeholder for media nodes.
     `pipeline.ts` (Mediabunny/WebCodecs, canvas) is lazy-loaded; `types.ts` is the light part. Wide images
     get a `thumb` for the board (`<Media compact>`); older images don't have one.
-    `Recorder.tsx` records a file that then goes through the same flow.
-  - Files dropped or pasted outside the editor's insert mode: `ui/fileDrop.ts`. What a new idea
-    starts with (files, a recording) is handed from the board to the idea page in
-    `features/idea/handoff.ts`.
+    `Recorder.tsx` records a file that then goes through the same flow. Recording has
+    no key on purpose: only the microphone button starts it.
+  - Files dropped or pasted outside the editor's insert mode: `ui/fileDrop.ts`. The files a
+    new idea starts with are handed from the board to the idea page in `features/idea/handoff.ts`.
   - Lists hold every idea, so refetching them is slow: a change to an idea is written into the
     cached lists first (`patchLists` in `api/queries.ts`) and the refresh follows.
   - Failed mutations show a toast (`mutationCache` in `App.tsx`) unless their `meta` says

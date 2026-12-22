@@ -52,7 +52,6 @@ export type Command =
   | "trash.open"
   | "trash.restore"
   | "trash.empty"
-  | "record"
   | "confirm"
   | "cancel";
 
@@ -104,7 +103,6 @@ export const BINDINGS: Readonly<Record<Context, readonly Binding[]>> = {
     b("o", "open", "Open idea"),
     b("f", "search.focus", "Filter by tags and text"),
     b("n", "idea.new", "New idea"),
-    b("r", "record", "Record a new idea"),
     b("dd", "idea.delete", "Delete idea"),
     b("u", "history.undo", "Undo the last delete"),
     b("v", "view.toggle", "Switch to list"),
@@ -122,7 +120,6 @@ export const BINDINGS: Readonly<Record<Context, readonly Binding[]>> = {
     b("l", "open", "Open idea"),
     b("f", "search.focus", "Filter by tags and text"),
     b("n", "idea.new", "New idea"),
-    b("r", "record", "Record a new idea"),
     b("dd", "idea.delete", "Delete idea"),
     b("u", "history.undo", "Undo the last delete"),
     b("v", "view.toggle", "Switch to board"),
@@ -166,7 +163,6 @@ export const BINDINGS: Readonly<Record<Context, readonly Binding[]>> = {
     b("O", "insert.above", "New line above"),
     b(["Enter"], "activate", "Play / pause media, open or download a file"),
     b(["Space", "t"], "tags.edit", "Edit tags"),
-    b(["Space", "r"], "record", "Record audio here"),
     b(["Space", "D"], "idea.delete", "Delete idea"),
     b("q", "back", "Back to the list"),
   ],
