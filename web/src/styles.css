@@ -1,0 +1,1300 @@
+/*
+ * Plain white paper. One column. The writing surface is set in a book serif; everything
+ * around it (chrome, lists, controls) is the system sans, small and grey, so the content is
+ * the only thing with weight. No accent colour: ink is ink, red is only for destruction.
+ */
+
+:root {
+  --paper: #ffffff;
+  --ink: #222222;
+  --graphite: #6b6b6b;
+  --rule: #e6e6e6;
+  --wash: #f4f4f4;
+  --red: #b3261e;
+
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 42rem;
+  --gutter: 3rem;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px / 1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+html {
+  /* Always room for the scrollbar: the board must not get narrower when it appears. */
+  scrollbar-gutter: stable;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) {
+  border-color: var(--graphite);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+button.primary kbd {
+  background: transparent;
+  border-color: #ffffff55;
+  color: var(--paper);
+}
+button.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+button.subtle,
+button.link {
+  border-color: transparent;
+  background: transparent;
+}
+button.subtle:hover,
+button.link:hover {
+  border-color: transparent;
+  background: var(--wash);
+}
+button.link {
+  padding-left: 0;
+  padding-right: 0;
+  color: var(--graphite);
+}
+button.link:hover {
+  background: transparent;
+  color: var(--ink);
+}
+button[aria-pressed="true"] {
+  background: var(--wash);
+  border-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.4rem 0.6rem;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--ink);
+}
+input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+kbd {
+  font: 0.75em var(--sans);
+  padding: 0 0.3em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--graphite);
+}
+
+.muted {
+  color: var(--graphite);
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+.error {
+  color: var(--red);
+}
+.spacer {
+  flex: 1;
+}
+.pad {
+  padding: 1.5rem 0;
+}
+.splash {
+  height: 100dvh;
+}
+
+/* ── Shell ────────────────────────────────────────────────────────── */
+
+.shell {
+  max-width: 110rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 8rem;
+}
+/* Reading and writing happen in one comfortable column; only the board uses the full width. */
+.page,
+.browse {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+.browse.wide {
+  max-width: none;
+}
+.view-switch {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.view-switch button {
+  border-radius: 0;
+}
+.view-switch button:first-of-type {
+  border-radius: 3px 0 0 3px;
+}
+.view-switch button:last-of-type {
+  border-radius: 0 3px 3px 0;
+  margin-left: -1px;
+}
+.browse.wide .browse-header {
+  /* Room for the extra board controls without squeezing the search box. */
+  max-width: calc(var(--measure) + 10rem);
+  margin: 0 auto;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 3rem;
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
+.page {
+  padding-top: 0.5rem;
+}
+
+/* ── Sign in ──────────────────────────────────────────────────────── */
+
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+.login-card {
+  display: grid;
+  gap: 0.9rem;
+  width: min(18rem, 90vw);
+}
+.login-card label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
+.login-card button {
+  justify-content: center;
+}
+.login-card input {
+  color: var(--ink);
+}
+
+/* ── List ─────────────────────────────────────────────────────────── */
+
+/* Keep scrolled-to cards and rows clear of the sticky filter bar above them. */
+.card,
+.idea-list > li {
+  scroll-margin-top: 5.5rem;
+  scroll-margin-bottom: 1rem;
+}
+.browse-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.5rem 0 1rem;
+  background: var(--paper);
+}
+.tag-query {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.tag-query input {
+  width: 100%;
+}
+.query-error {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+}
+.query-error code {
+  font-family: var(--mono);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.query-error mark {
+  background: var(--red);
+  color: var(--paper);
+}
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  min-width: 12rem;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.suggestions button {
+  width: 100%;
+  justify-content: space-between;
+  border: 0;
+}
+.suggestions.inline {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+}
+.suggestions.inline button {
+  width: auto;
+  border: 1px solid var(--rule);
+}
+
+.idea-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.idea-list.stale {
+  opacity: 0.55;
+}
+.idea-list > li {
+  margin: 0 -0.75rem;
+  border-radius: 3px;
+}
+.idea-list > li.selected {
+  background: var(--wash);
+}
+.idea-row {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  text-decoration: none;
+}
+.headline {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.headline.quiet {
+  color: var(--graphite);
+}
+.row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--graphite);
+}
+.tag {
+  color: var(--graphite);
+}
+.tag::before {
+  content: "#";
+  opacity: 0.6;
+}
+.empty {
+  padding: 3rem 0;
+}
+.confirm-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--red);
+  border-radius: 3px;
+}
+.confirm-bar span {
+  flex: 1;
+}
+
+/* ── Idea ─────────────────────────────────────────────────────────── */
+
+.idea-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.save-status {
+  color: var(--graphite);
+}
+.save-status.problem {
+  color: var(--red);
+}
+.notice {
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--red);
+  border-radius: 3px;
+}
+.notice p {
+  margin: 0 0 0.5rem;
+}
+
+.tag-row {
+  min-height: 2rem;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.85rem;
+}
+/* The writing surface. */
+.editor-wrap {
+  position: relative;
+}
+.document {
+  min-height: 50vh;
+  /* Always some empty space below the last element to click into. */
+  padding-bottom: 30vh;
+  outline: none;
+  font: 1.125rem / 1.65 var(--serif);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-variant-ligatures: none;
+}
+:is(.document, .document-view) > :first-child {
+  margin-top: 0;
+}
+:is(.document, .document-view) p {
+  margin: 0 0 0.9em;
+}
+:is(.document, .document-view) h1,
+:is(.document, .document-view) h2,
+:is(.document, .document-view) h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+}
+:is(.document, .document-view) h1 {
+  font-size: 1.6rem;
+}
+:is(.document, .document-view) h2 {
+  font-size: 1.3rem;
+}
+:is(.document, .document-view) h3 {
+  font-size: 1.1rem;
+}
+:is(.document, .document-view) ul,
+:is(.document, .document-view) ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.4em;
+}
+:is(.document, .document-view) li > p {
+  margin: 0 0 0.25em;
+}
+:is(.document, .document-view) blockquote {
+  margin: 0 0 0.9em;
+  padding-left: 1em;
+  border-left: 2px solid var(--rule);
+  color: var(--graphite);
+}
+:is(.document, .document-view) code {
+  font: 0.85em var(--mono);
+  background: var(--wash);
+  padding: 0.05em 0.25em;
+  border-radius: 2px;
+}
+:is(.document, .document-view) pre {
+  margin: 0 0 0.9em;
+  padding: 0.75em;
+  background: var(--wash);
+  overflow-x: auto;
+}
+:is(.document, .document-view) pre code {
+  background: none;
+  padding: 0;
+}
+:is(.document, .document-view) hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 1.5em 0;
+}
+:is(.document, .document-view) a {
+  text-underline-offset: 2px;
+}
+.editor-wrap.empty .document > p:first-child::before {
+  content: "Write anything. Paste or drop files, or use the clip in the margin.";
+  position: absolute;
+  color: #ababab;
+  pointer-events: none;
+}
+
+/* The one distinctive element: the clip sits in the margin beside the line being written. */
+.clip {
+  position: absolute;
+  left: calc(-1 * var(--gutter) + 0.1rem);
+  width: 2rem;
+  height: 2rem;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b5b5b5;
+  transition:
+    top 80ms ease-out,
+    color 80ms;
+}
+.clip:hover,
+.editor-wrap:focus-within .clip {
+  color: var(--ink);
+}
+button.clip:hover {
+  background: transparent;
+}
+
+.media-node,
+.pending-node {
+  margin: 0.4em 0 1.1em;
+  font: 0.9rem / 1.5 var(--sans);
+  white-space: normal;
+}
+.media-node.selected {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.ProseMirror-gapcursor {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+}
+.ProseMirror-gapcursor::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: -2px;
+  width: 1.5rem;
+  border-top: 1px solid var(--ink);
+  animation: blink 1.1s steps(2, start) infinite;
+}
+.ProseMirror-focused .ProseMirror-gapcursor {
+  display: block;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ProseMirror-gapcursor::after {
+    animation: none;
+  }
+  .clip {
+    transition: none;
+  }
+}
+
+.block-image,
+.block-video {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+}
+.block-audio {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.block-audio .play {
+  width: 2.25rem;
+  height: 2.25rem;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+}
+.audio-track {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.waveform {
+  display: block;
+  width: 100%;
+  --wave: #9a9a9a;
+  --wave-dim: #9a9a9a44;
+  --accent: var(--ink);
+}
+.waveform.placeholder {
+  height: 56px;
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
+}
+
+.capture-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.capture-status.failed {
+  border-color: var(--red);
+}
+.capture-status progress {
+  flex: 1;
+  height: 2px;
+  accent-color: var(--ink);
+}
+.capture-name {
+  max-width: 16rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ── Recording ────────────────────────────────────────────────────── */
+
+.clip.microphone {
+  margin-top: 1.9rem;
+}
+/* Rarely needed: it only shows while the pointer is on the clip or on itself. The two overlap a
+   little, so the pointer can go from one to the other. (Where nothing can hover, it always
+   shows.) */
+@media (hover: hover) {
+  .clip.microphone {
+    visibility: hidden;
+  }
+  .clip:hover + .microphone,
+  .clip.microphone:hover {
+    visibility: visible;
+  }
+}
+.modal.recorder {
+  width: min(22rem, 90vw);
+}
+.recorder-time {
+  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+}
+.recorder-level {
+  height: 2px;
+  margin-bottom: 1.25rem;
+  background: var(--rule);
+}
+.recorder-level > div {
+  height: 100%;
+  background: var(--ink);
+}
+
+/* ── Dialogs ──────────────────────────────────────────────────────── */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  /* Not wider than the screen, however wide the content is. */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 1rem;
+  background: #ffffffe6;
+}
+.modal {
+  width: min(60rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.modal-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  outline: none;
+}
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* Always in reach, also when the dialog is taller than the screen. */
+.modal .editor > .editor-actions {
+  position: sticky;
+  bottom: -1.25rem;
+  z-index: 1;
+  margin-bottom: -1.25rem;
+  padding: 0.5rem 0 1.25rem;
+  background: var(--paper);
+}
+.transform-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.transform-controls .group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.segments li {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding-left: 0.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.crop-canvas {
+  position: relative;
+  justify-self: center;
+  max-width: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.crop-canvas canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+}
+.crop-rect {
+  position: absolute;
+  border: 1px solid #ffffff;
+  box-shadow: 0 0 0 9999px #00000099;
+  cursor: move;
+}
+.crop-rect .h {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #ffffff;
+  border: 1px solid var(--ink);
+}
+.crop-rect .nw {
+  left: -6px;
+  top: -6px;
+  cursor: nwse-resize;
+}
+.crop-rect .ne {
+  right: -6px;
+  top: -6px;
+  cursor: nesw-resize;
+}
+.crop-rect .sw {
+  left: -6px;
+  bottom: -6px;
+  cursor: nesw-resize;
+}
+.crop-rect .se {
+  right: -6px;
+  bottom: -6px;
+  cursor: nwse-resize;
+}
+.hidden-source {
+  display: none;
+}
+
+.timeline-track {
+  position: relative;
+  height: 72px;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.plain-track {
+  position: absolute;
+  inset: 34px 0;
+  background: var(--rule);
+}
+.timeline-track .dim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--paper);
+  opacity: 0.75;
+}
+.timeline-track .mark,
+.timeline-track .playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+}
+.timeline-track .handle {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 5px;
+  margin-left: -2px;
+  background: var(--ink);
+  cursor: ew-resize;
+}
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--graphite);
+}
+
+.help {
+  width: min(44rem, 100%);
+}
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem;
+}
+.help h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.help dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.75rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.help dt {
+  display: flex;
+  gap: 0.2rem;
+}
+.help dd {
+  margin: 0;
+}
+
+/* Narrow screens: no margin to live in, so the clip moves inside the column's right edge. */
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 1rem;
+  }
+  .clip {
+    left: auto;
+    right: -0.5rem;
+  }
+  .document {
+    padding-right: 2rem;
+  }
+  /* The filter gets a line of its own, and scrolls away: there is no height to spare. */
+  .browse-header {
+    position: static;
+    flex-wrap: wrap;
+  }
+  .tag-query {
+    flex-basis: 100%;
+  }
+  .view-switch {
+    margin-right: auto;
+  }
+  .text-viewer .modal-header {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .text-viewer .file-name {
+    flex-basis: 100%;
+  }
+}
+
+/* ── Board ────────────────────────────────────────────────────────── */
+
+.board {
+  position: relative;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.board.stale {
+  opacity: 0.55;
+}
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.9rem 1rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.card:hover {
+  border-color: #cfcfcf;
+}
+.card.selected {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.document-view {
+  font: 0.95rem / 1.55 var(--serif);
+  overflow-wrap: anywhere;
+}
+.document-view > :last-child {
+  margin-bottom: 0;
+}
+.card-body > * + * {
+  margin-top: 0.6rem;
+}
+.card-media .block-image,
+.card-media .block-video {
+  width: 100%;
+  max-height: none;
+}
+.card-media .block-audio .play {
+  width: 2rem;
+  height: 2rem;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--graphite);
+}
+.card-meta time {
+  margin-left: auto;
+}
+.document-view h1 {
+  font-size: 1.2rem;
+  margin-top: 0;
+}
+.document-view h2 {
+  font-size: 1.1rem;
+}
+.document-view h3 {
+  font-size: 1rem;
+}
+
+/* ── Files ────────────────────────────────────────────────────────── */
+
+.block-file {
+  font: 0.9rem / 1.5 var(--sans);
+}
+.file-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.file-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.file-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+/* A fixed glimpse of the first lines: clipped, never wrapped or expanded. */
+.file-preview {
+  margin: 0.4rem 0 0;
+  padding: 0.6rem 0.75rem;
+  /* Always the same height: its place is reserved before the text is there. */
+  height: calc(6 * 1.5 * 0.8rem + 1.2rem);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--wash);
+  font: 0.8rem / 1.5 var(--mono);
+  white-space: pre;
+  cursor: pointer;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.text-viewer {
+  display: flex;
+  flex-direction: column;
+  width: min(70rem, 100%);
+  height: calc(100dvh - 2rem);
+  overflow: hidden;
+  padding: 0;
+}
+.text-viewer .modal-header {
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  font: 0.9rem / 1.5 var(--sans);
+}
+.text-viewer .modal-header .muted {
+  white-space: nowrap;
+}
+.viewer-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-left: auto;
+}
+.viewer-text {
+  flex: 1;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  font: 0.8rem / 20px var(--mono);
+  white-space: pre;
+  tab-size: 4;
+  user-select: text;
+  cursor: text;
+  outline: none;
+}
+.viewer-note {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+}
+
+/* ── Trash ────────────────────────────────────────────────────────── */
+
+.trash h1 {
+  font-size: 1.3rem;
+}
+.trash-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trash-list .card {
+  position: static;
+  cursor: default;
+}
+.trash-list .card-meta {
+  align-items: center;
+}
+
+/* ── Messages ─────────────────────────────────────────────────────── */
+
+.toasts {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 30;
+  display: grid;
+  gap: 0.5rem;
+  justify-items: end;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  font-size: 0.85rem;
+}
+
+/* ── Settings ─────────────────────────────────────────────────────── */
+
+.settings h1 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.4rem;
+}
+.settings section {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.settings section:last-child {
+  border-bottom: 0;
+}
+.settings h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+.settings p {
+  margin: 0 0 0.75rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.5rem;
+  margin: 0;
+}
+.facts dt {
+  color: var(--graphite);
+}
+.facts dd {
+  margin: 0;
+}
+.settings-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 22rem;
+}
+.settings-form label,
+.choices label {
+  display: grid;
+  gap: 0.25rem;
+}
+.settings-form label > span {
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
+.settings-form .hint,
+.settings .hint {
+  font-size: 0.85rem;
+}
+.ok {
+  color: var(--ink);
+}
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+.choices legend {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
+.choices label {
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.topbar-link {
+  padding: 0.3rem 0.5rem;
+  text-decoration: none;
+  color: var(--graphite);
+}
+.topbar-link:hover {
+  color: var(--ink);
+}
+
+/* ── Normal mode (Helix) ──────────────────────────────────────────── */
+
+.idea-bar .mode {
+  margin-left: auto;
+  margin-right: 1rem;
+  color: var(--graphite);
+}
+/* No text caret in normal mode: the block cursor below is the cursor. */
+.editor-wrap.normal .document {
+  caret-color: transparent;
+}
+.hx-cursor {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 1px;
+}
+.hx-sel {
+  background: #e0e0e0;
+}
+.hx-eol {
+  display: inline-block;
+  width: 0.55em;
+}
+.document > .hx-cursor-node,
+.document > .hx-sel-node {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.document > .hx-sel-node {
+  outline-color: #c4c4c4;
+}
+
+/* ── Helix line fields (filter, tags) ─────────────────────────────── */
+
+.hx-line {
+  position: relative;
+  flex: 1;
+}
+.hx-line-text,
+.hx-line input {
+  display: block;
+  width: 100%;
+  min-height: 2.2rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  font: inherit;
+  line-height: 1.35;
+}
+.hx-line-text {
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+  cursor: text;
+}
+.hx-line-text .placeholder {
+  color: #ababab;
+}
+/* The cursor is in this field (normal mode). */
+.hx-line.active .hx-line-text {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.hx-line.invalid .hx-line-text,
+.hx-line.invalid input {
+  border-color: var(--red);
+}
+.tag-row .hx-line-text {
+  font-size: 0.9rem;
+}
+
+/* Usually over before anyone could read it. */
+.loading {
+  animation: appear 0s 0.5s both;
+}
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+/* ── Touch ────────────────────────────────────────────────────────── */
+
+.touch-only {
+  display: none;
+}
+/* Fingers instead of a mouse, and most likely no keyboard. */
+@media (hover: none) {
+  .touch-only {
+    display: inline-flex;
+  }
+  .keyboard-only,
+  button kbd {
+    display: none;
+  }
+  button,
+  select,
+  .topbar-link,
+  .file-download,
+  .settings section > a,
+  .viewer-actions a {
+    min-height: 44px;
+  }
+  .topbar-link,
+  .file-download,
+  .settings section > a,
+  .viewer-actions a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .topbar-link {
+    padding: 0 0.75rem;
+  }
+  button.link {
+    min-width: 44px;
+  }
+  .choices label {
+    padding: 0.5rem 0;
+  }
+  /* Safari zooms into fields with smaller text. */
+  input,
+  select,
+  .hx-line-text {
+    font-size: 16px;
+  }
+  .clip {
+    width: 44px;
+    height: 44px;
+  }
+  .clip.microphone {
+    margin-top: 44px;
+  }
+  .block-audio .play,
+  .card-media .block-audio .play {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (hover: none) and (max-width: 40rem) {
+  .clip {
+    right: -1rem;
+  }
+}

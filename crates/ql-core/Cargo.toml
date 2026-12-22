@@ -1,0 +1,21 @@
+[package]
+name = "ql-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+## Implements `SurrealValue` for domain types so they can be stored directly.
+surreal = ["dep:surrealdb-types"]
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+utoipa.workspace = true
+surrealdb-types = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

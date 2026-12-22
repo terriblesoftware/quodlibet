@@ -1,0 +1,7 @@
+/target
+/data
+/quodlibet.toml
+web/node_modules
+web/dist
+.direnv
+result

@@ -1,0 +1,50 @@
+[package]
+name = "ql-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "quodlibet"
+path = "src/main.rs"
+
+[dependencies]
+ql-core = { workspace = true, features = ["surreal"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+utoipa = { workspace = true, features = ["chrono"] }
+surrealdb = { workspace = true, features = ["kv-surrealkv", "kv-mem"] }
+anyhow = "1"
+argon2 = "0.6"
+axum = { version = "0.8", features = ["macros"] }
+axum-extra = { version = "0.12", features = ["cookie"] }
+base64 = "0.22"
+blake3 = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+figment = { version = "0.10", features = ["toml", "env"] }
+futures-util = "0.3"
+infer = "0.22"
+mime = "0.3"
+pulldown-cmark = { version = "0.13", default-features = false }
+rand = "0.10"
+rpassword = "7"
+rust-embed = { version = "8", features = ["mime-guess"] }
+tempfile = "3"
+time = "0.3"
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["compression-gzip", "fs", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+ulid = "1"
+# deflate: only to import archives that were packed again by something else
+zip = { version = "8", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+figment = { version = "0.10", features = ["test"] }
+http-body-util = "0.1"
+
+[lints]
+workspace = true

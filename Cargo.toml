@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/ql-core", "crates/ql-server"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+ql-core = { path = "crates/ql-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+utoipa = { version = "6", features = ["time", "uuid"] }
+surrealdb = { version = "4", default-features = false }
+surrealdb-types = "4"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

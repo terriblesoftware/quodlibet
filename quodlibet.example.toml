@@ -1,0 +1,9 @@
+# Copy to quodlibet.toml (or pass --config). Every key can also be set as QL_<KEY>.
+
+# Database, blob files and upload scratch space live here.
+data_dir = "data"
+bind = "127.0.0.1:7878"
+# Per-blob upload limit in bytes.
+max_upload_bytes = 2147483648
+# Set to false only when serving plain HTTP on a host other than localhost.
+secure_cookies = true
